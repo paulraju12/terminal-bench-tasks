@@ -44,6 +44,13 @@ CAUGHT counts 4xx as errors
 CAUGHT unique_ips counts requests
 ```
 
+### Harbor results (Docker, local)
+
+| Run | Result |
+|---|---|
+| `harbor run --agent oracle -k 5` | 5/5 trials, reward 1.0, 0 exceptions |
+| `harbor run --agent nop` | reward 0.0 (an agent that does nothing fails) |
+
 ### Layout
 
 ```
