@@ -102,7 +102,14 @@ def score(report: dict) -> int:
     if report["mutants"]:
         total += 3
         pts += 3 * sum(m["caught"] for m in report["mutants"]) / len(report["mutants"])
-    return round(100 * pts / total)
+    result = round(100 * pts / total)
+    # Critical failures cap the score: a flaky oracle, a no-op that passes, or a
+    # checker that accepts wrong solutions makes the task unsafe to train on.
+    if report["mutants"] and not all(m["caught"] for m in report["mutants"]):
+        result = min(result, 40)
+    if report["oracle"].get("pass_rate", 0) < 1 or not report["noop"].get("pass", False):
+        result = min(result, 40)
+    return result
 
 
 def to_markdown(r: dict) -> str:

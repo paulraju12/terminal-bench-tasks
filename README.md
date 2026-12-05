@@ -59,7 +59,7 @@ CAUGHT unique_ips counts requests
 | Task | Oracle | No-op | Wrong solutions caught | Score | Report |
 |---|---|---|---|---|---|
 | hourly-latency-report | 5/5 | 0.0 | 4/4 | 100 | [report](reports/hourly-latency-report.md) |
-| demo-weak-checker (checker only verifies the header) | 3/3 | 0.0 | **0/4** | 85 | [report](reports/demo-weak-checker.md) |
+| demo-weak-checker (checker only verifies the header) | 3/3 | 0.0 | **0/4** | 40 (capped: critical) | [report](reports/demo-weak-checker.md) |
 
 The demo shows why the mutant step matters: a weak checker still passes the oracle and still fails a no-op agent, so it looks fine to standard checks, yet it accepts every wrong solution.
 

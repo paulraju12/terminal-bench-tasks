@@ -1,6 +1,6 @@
 # TaskAudit report: `demo-weak-checker`
 
-**Score: 85/100**
+**Score: 40/100**
 
 | Check | Result | Detail |
 |---|---|---|
