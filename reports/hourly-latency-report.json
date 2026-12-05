@@ -1,0 +1,126 @@
+{
+  "task": "hourly-latency-report",
+  "structure": [
+    {
+      "check": "has instruction.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "has task.toml",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "has environment/Dockerfile",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "has solution/solve.sh",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "has tests/test.sh",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "agent timeout set",
+      "pass": true,
+      "detail": "900.0"
+    },
+    {
+      "check": "verifier timeout set",
+      "pass": true,
+      "detail": "600.0"
+    },
+    {
+      "check": "cpu/memory limits set",
+      "pass": true,
+      "detail": "cpus=1 memory_mb=2048"
+    },
+    {
+      "check": "verifier writes reward",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "instruction": [
+    {
+      "check": "instruction length",
+      "pass": true,
+      "detail": "386 words"
+    },
+    {
+      "check": "states where output goes",
+      "pass": true,
+      "detail": "/app/logs/, /app/report.py"
+    },
+    {
+      "check": "no vague wording",
+      "pass": true,
+      "detail": "none"
+    }
+  ],
+  "oracle": {
+    "ok": true,
+    "rewards": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "errors": 0,
+    "seconds": 384,
+    "runs": 5,
+    "passed": 5,
+    "pass_rate": 1.0
+  },
+  "noop": {
+    "ok": true,
+    "rewards": [
+      0.0
+    ],
+    "errors": 0,
+    "seconds": 110,
+    "pass": true
+  },
+  "mutants": [
+    {
+      "mutant": "buckets-by-local-time",
+      "caught": true,
+      "rewards": [
+        0.0
+      ],
+      "error": null
+    },
+    {
+      "mutant": "counts-missing-rt-as-zero",
+      "caught": true,
+      "rewards": [
+        0.0
+      ],
+      "error": null
+    },
+    {
+      "mutant": "ignores-gz-rotations",
+      "caught": true,
+      "rewards": [
+        0.0
+      ],
+      "error": null
+    },
+    {
+      "mutant": "reads-decoy-files",
+      "caught": true,
+      "rewards": [
+        0.0
+      ],
+      "error": null
+    }
+  ],
+  "score": 100
+}

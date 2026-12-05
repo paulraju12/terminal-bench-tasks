@@ -1,0 +1,38 @@
+schema_version = "1.1"
+artifacts = []
+
+[task]
+name = "paulraju12/demo-weak-checker"
+description = "Build an hourly latency report from rotated, partly gzipped nginx-style access logs with mixed UTC offsets, malformed lines, decoy files and missing response times."
+keywords = ["log-processing", "python", "data-processing", "timezones"]
+[[task.authors]]
+name = "Paul Raju Kalla"
+
+[metadata]
+author_name = "Paul Raju Kalla"
+difficulty = "medium"
+category = "data-processing"
+tags = ["logs", "gzip", "timezones", "percentiles", "python"]
+expert_time_estimate_min = 30.0
+junior_time_estimate_min = 120.0
+
+[verifier]
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 4096
+gpus = 0
+allow_internet = true
+mcp_servers = []
+
+[verifier.env]
+
+[environment.env]
+
+[solution.env]

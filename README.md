@@ -51,6 +51,18 @@ CAUGHT unique_ips counts requests
 | `harbor run --agent oracle -k 5` | 5/5 trials, reward 1.0, 0 exceptions |
 | `harbor run --agent nop` | reward 0.0 (an agent that does nothing fails) |
 
+
+## TaskAudit: automatic task quality audit
+
+`taskaudit/` is a small tool that audits any Harbor task the way a careful reviewer would: oracle on every one of N runs (flakiness), a no-op agent (must score 0), **mutants** (deliberately wrong solutions that must all score 0), plus structure and instruction checks. See [taskaudit/README.md](taskaudit/README.md).
+
+| Task | Oracle | No-op | Wrong solutions caught | Score | Report |
+|---|---|---|---|---|---|
+| hourly-latency-report | 5/5 | 0.0 | 4/4 | 100 | [report](reports/hourly-latency-report.md) |
+| demo-weak-checker (checker only verifies the header) | 3/3 | 0.0 | **0/4** | 85 | [report](reports/demo-weak-checker.md) |
+
+The demo shows why the mutant step matters: a weak checker still passes the oracle and still fails a no-op agent, so it looks fine to standard checks, yet it accepts every wrong solution.
+
 ### Layout
 
 ```
